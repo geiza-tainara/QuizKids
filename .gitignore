@@ -1,0 +1,13 @@
+# Configurações privadas do Supabase
+js/supabase.js
+
+# Arquivos de ambiente
+.env
+.env.*
+
+# Exceção para exemplos de configuração
+!.env.example
+
+# Arquivos temporários
+.DS_Store
+Thumbs.db

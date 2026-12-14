@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuizKids - Pensamento Computacional</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="./js/supabase.js" defer></script>
+    <script src="./js/app.js" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- IMAGEM PRINCIPAL -->
+        <section class="banner">
+            <img
+                src="./assets/quizkids-banner.png"
+                alt="QuizKids - Pensamento Computacional"
+            >
+        </section>
+
+        <!-- MENU DE NAVEGAÇÃO -->
+        <nav class="menu">
+            <button class="menu-btn ativo" id="btnJogar" type="button">
+                🎮 Jogar
+            </button>
+
+            <button class="menu-btn" id="btnCadastrar" type="button">
+                📝 Cadastrar atividades
+            </button>
+        </nav>
+
+        <!-- TELA DO JOGO -->
+        <section id="telaJogo" class="tela">
+
+            <div class="apresentacao">
+                <span class="etiqueta">✨ SUA AVENTURA COMEÇA AQUI ✨</span>
+
+                <h2>Prepare-se para o desafio!</h2>
+
+                <p>
+                    Use sua criatividade, pense com lógica e divirta-se
+                    aprendendo sobre Pensamento Computacional!
+                </p>
+            </div>
+
+            <!-- SELEÇÃO DOS QUATRO PILARES -->
+            <section class="selecao-pilares">
+
+                <h2>Escolha seu desafio!</h2>
+
+                <p>Selecione um dos pilares do Pensamento Computacional.</p>
+
+                <div class="grade-pilares">
+
+                    <button
+                        type="button"
+                        class="card-pilar decomposicao"
+                        data-pilar="decomposicao"
+                        aria-pressed="false"
+                    >
+                        <span class="icone-pilar">🧩</span>
+                        <strong>Decomposição</strong>
+                        <small>Dividir problemas em partes menores</small>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="card-pilar reconhecimento"
+                        data-pilar="reconhecimento_padroes"
+                        aria-pressed="false"
+                    >
+                        <span class="icone-pilar">🔍</span>
+                        <strong>Reconhecimento de padrões</strong>
+                        <small>Identificar semelhanças e repetições</small>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="card-pilar abstracao"
+                        data-pilar="abstracao"
+                        aria-pressed="false"
+                    >
+                        <span class="icone-pilar">🎯</span>
+                        <strong>Abstração</strong>
+                        <small>Identificar o que é importante</small>
+                    </button>
+
+                    <button
+                        type="button"
+                        class="card-pilar algoritmos"
+                        data-pilar="algoritmos"
+                        aria-pressed="false"
+                    >
+                        <span class="icone-pilar">📋</span>
+                        <strong>Algoritmos</strong>
+                        <small>Organizar passos para resolver tarefas</small>
+                    </button>
+
+                    <button type="button" class="card-pilar todos ativo"
+                            data-pilar="todos" aria-pressed="true">
+                            <span class="icone-pilar">🎲</span>
+                            <strong>Todos os pilares</strong>
+                            <small>Uma aventura com desafios dos quatro pilares em ordem aleatória!</small>
+
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- INFORMAÇÕES DO JOGO -->
+            <div class="informacoes-jogo">
+
+                <div class="info-card pontuacao-card">
+                    <div class="info-icone">⭐</div>
+
+                    <div>
+                        <small>Sua pontuação</small>
+                        <strong id="pontuacao">0</strong>
+                    </div>
+                </div>
+
+                <div class="info-card questao-card">
+                    <div class="info-icone">📚</div>
+
+                    <div>
+                        <small>Questão</small>
+                        <strong id="numeroQuestao">0/0</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ÁREA DA PERGUNTA -->
+            <div class="painel-jogo">
+
+                <div class="decoracao decoracao-1">⭐</div>
+                <div class="decoracao decoracao-2">💡</div>
+
+                <div class="area-pergunta">
+
+                    <div class="pilar-atual" id="pilarAtual">
+                        🧩 Pensamento Computacional
+                    </div>
+
+                    <div class="icone-desafio">
+                        🧠
+                    </div>
+
+                    <h2 id="pergunta">
+                        Sua aventura está prestes a começar!
+                    </h2>
+
+                    <p class="texto-ajuda">
+                        Está preparado para testar seus conhecimentos?
+                    </p>
+
+                    <div id="opcoes" class="opcoes">
+
+                        <p class="mensagem-inicial">
+                            Clique no botão abaixo para começar sua aventura!
+                        </p>
+
+                    </div>
+
+                    <div id="feedback" class="feedback"></div>
+
+                    <button id="btnAcaoJogo" class="botao-principal" type="button">
+                        🚀 Começar a jogar!
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="frase-final">
+                🌟 Cada desafio é uma nova oportunidade de aprender!
+            </div>
+
+        </section>
+
+        <!-- TELA DE CADASTRO DE ATIVIDADES -->
+        <section id="telaCadastro" class="tela escondida">
+
+            <div class="cabecalho-secao">
+
+                <span class="etiqueta">📝 ESPAÇO DO PROFESSOR</span>
+
+                <h2>Cadastro de atividades</h2>
+
+                <p>
+                    Crie desafios para estimular o pensamento
+                    computacional dos alunos!
+                </p>
+
+            </div>
+
+            <div class="formulario-card">
+
+                <form id="formAtividade">
+
+                    <input type="hidden" id="atividadeId">
+
+                    <div class="campo">
+
+                        <label for="titulo">Título da atividade</label>
+
+                        <input
+                            type="text"
+                            id="titulo"
+                            placeholder="Ex.: O desafio da organização"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="pilar">
+                            Pilar do Pensamento Computacional
+                        </label>
+
+                        <select id="pilar" required>
+
+                            <option value="">Selecione um pilar</option>
+
+                            <option value="decomposicao">
+                                🧩 Decomposição
+                            </option>
+
+                            <option value="reconhecimento_padroes">
+                                🔍 Reconhecimento de padrões
+                            </option>
+
+                            <option value="abstracao">
+                                🎯 Abstração
+                            </option>
+
+                            <option value="algoritmos">
+                                📋 Algoritmos
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="perguntaCadastro">Pergunta</label>
+
+                        <textarea
+                            id="perguntaCadastro"
+                            placeholder="Digite a pergunta da atividade..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label>Alternativas de resposta</label>
+
+                        <input
+                            type="text"
+                            id="opcaoA"
+                            placeholder="Alternativa A"
+                            required
+                        >
+
+                        <input
+                            type="text"
+                            id="opcaoB"
+                            placeholder="Alternativa B"
+                            required
+                        >
+
+                        <input
+                            type="text"
+                            id="opcaoC"
+                            placeholder="Alternativa C"
+                            required
+                        >
+
+                        <input
+                            type="text"
+                            id="opcaoD"
+                            placeholder="Alternativa D"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="respostaCorreta">
+                            Resposta correta
+                        </label>
+
+                        <select id="respostaCorreta" required>
+
+                            <option value="">
+                                Selecione a resposta correta
+                            </option>
+
+                            <option value="A">Alternativa A</option>
+                            <option value="B">Alternativa B</option>
+                            <option value="C">Alternativa C</option>
+                            <option value="D">Alternativa D</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="explicacao">
+                            Explicação da resposta
+                        </label>
+
+                        <textarea
+                            id="explicacao"
+                            placeholder="Explique por que essa resposta está correta..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+                    <div class="botoes-formulario">
+
+                        <button
+                            type="submit"
+                            id="btnSalvarAtividade"
+                            class="botao-principal"
+                        >
+                            💾 Salvar atividade
+                        </button>
+
+                        <button type="reset" class="botao-secundario">
+                            Limpar formulário
+                        </button>
+
+                    </div>
+
+                    <p id="mensagemCadastro"></p>
+
+                </form>
+
+            </div>
+
+            <div class="lista-atividades">
+
+                <h3>📚 Atividades cadastradas</h3>
+
+                <div id="listaAtividades">
+                    <p>As atividades cadastradas aparecerão aqui.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>QuizKids © 2026 | Aprender pode ser uma aventura! 💜</p>
+    </footer>
+
+</body>
+</html>
