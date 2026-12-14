@@ -1,4 +1,3 @@
-
 # QuizKids — Pensamento Computacional
 
 ## 1. Sobre o projeto
@@ -7,20 +6,20 @@ O QuizKids é uma aplicação web educacional desenvolvida para apoiar o ensino 
 
 A aplicação apresenta atividades interativas organizadas de acordo com os quatro pilares do Pensamento Computacional:
 
-- Decomposição: divisão de problemas complexos em partes menores.
-- Reconhecimento de padrões: identificação de semelhanças e regularidades.
-- Abstração: identificação dos elementos essenciais de um problema.
-- Algoritmos: organização de instruções para solucionar problemas.
+- **Decomposição:** divisão de problemas complexos em partes menores.
+- **Reconhecimento de padrões:** identificação de semelhanças e regularidades.
+- **Abstração:** identificação dos elementos essenciais de um problema.
+- **Algoritmos:** organização de instruções para solucionar problemas.
 
 O sistema permite cadastrar atividades e utilizá-las em um jogo de perguntas e respostas.
 
 ## 2. Tecnologias utilizadas
 
-- HTML5: estrutura da aplicação.
-- CSS3: estilização e identidade visual.
-- JavaScript: funcionalidades e interatividade.
-- Supabase: serviço de backend e banco de dados PostgreSQL.
-- Git e GitHub: versionamento e disponibilização do código-fonte.
+- HTML5 — estrutura das páginas.
+- CSS3 — estilização e identidade visual.
+- JavaScript — funcionalidades e interatividade.
+- Supabase — serviço de backend e banco de dados PostgreSQL.
+- Git e GitHub — versionamento e disponibilização do código-fonte.
 
 ## 3. Estrutura do projeto
 
@@ -34,21 +33,23 @@ quizkids/
 │   └── schema.sql
 ├── js/
 │   ├── app.js
-│   └── supabase.example.js
+│   ├── supabase.example.js
+│   └── supabase.js
 ├── .gitignore
 ├── index.html
 └── README.md
 ```
 
-O arquivo `supabase.js` é criado localmente durante a configuração e não é disponibilizado no repositório.
+O arquivo `supabase.js` contém a configuração local de conexão e não deve ser publicado no repositório. O arquivo `supabase.example.js` apresenta um modelo de configuração.
 
 ## 4. Requisitos
+
+Para executar o projeto, são necessários:
 
 - Navegador atualizado.
 - Visual Studio Code ou outro editor de código.
 - Extensão Live Server ou servidor local equivalente.
 - Conta e projeto no Supabase.
-- Conexão com a internet.
 
 ## 5. Instalação e configuração
 
@@ -57,10 +58,10 @@ O arquivo `supabase.js` é criado localmente durante a configuração e não é 
 Clone o repositório:
 
 ```bash
-git clone https://github.com/geiza-tainara/QuizKids/blob/main/README.md
+git clone URL_DO_REPOSITORIO
 ```
 
-Entre na pasta do projeto:
+Acesse a pasta do projeto:
 
 ```bash
 cd QuizKids
@@ -70,18 +71,17 @@ cd QuizKids
 
 1. Crie um projeto no Supabase.
 2. Acesse as informações de conexão do projeto.
-3. Localize o arquivo `js/supabase.example.js` e faça uma cópia dele.
-4. Renomeie a cópia para `supabase.js`, mantendo os dois arquivos na pasta `js`. Não apague nem renomeie o arquivo original `supabase.example.js`.
-5. Abra o arquivo `js/supabase.js` e preencha a URL do projeto e a chave pública (publishable/anon key) fornecidas pelo Supabase.
-6. Utilize somente a chave pública do Supabase (publishable key ou anon key) na configuração do arquivo `supabase.js`. Nunca utilize a chave secreta `service_role`, pois ela concede permissões administrativas e não deve ser exposta no frontend.
+3. Copie o arquivo `js/supabase.example.js`.
+4. Crie uma cópia com o nome `supabase.js`, na mesma pasta.
+5. Preencha a URL do projeto e a chave pública (publishable/anon key).
 
 ### 5.3. Configurar o banco de dados
 
 1. Acesse o SQL Editor do Supabase.
 2. Abra o arquivo `database/schema.sql`.
-3. Copie o conteúdo e execute o código SQL no projeto Supabase.
+3. Copie e execute o código SQL no projeto Supabase.
 
-Esse procedimento cria a tabela necessária para armazenar as atividades e configura as políticas de acesso utilizadas pelo protótipo.
+Esse procedimento cria a tabela necessária para armazenar as atividades do QuizKids e configura as políticas de acesso utilizadas pelo protótipo.
 
 ## 6. Execução
 
@@ -108,7 +108,7 @@ O projeto utiliza a tabela `activities`, responsável por armazenar:
 
 A estrutura da tabela está documentada em `database/schema.sql`.
 
-## 8. Segurança
+## 8. Observações de segurança
 
 A aplicação utiliza uma chave pública do Supabase para realizar a conexão pelo navegador. As políticas de segurança em nível de linha (RLS) permitem as operações utilizadas pelo protótipo.
 
@@ -119,4 +119,3 @@ As permissões públicas configuradas neste projeto destinam-se ao protótipo ac
 ## 9. Finalidade acadêmica
 
 O QuizKids foi desenvolvido como projeto educacional, utilizando tecnologias de desenvolvimento web para apresentar conteúdos de Pensamento Computacional de maneira interativa.
-
