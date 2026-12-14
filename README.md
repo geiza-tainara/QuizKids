@@ -57,7 +57,7 @@ O arquivo `supabase.js` é criado localmente durante a configuração e não é 
 Clone o repositório:
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/geiza-tainara/QuizKids/blob/main/README.md
 ```
 
 Entre na pasta do projeto:
@@ -70,9 +70,10 @@ cd QuizKids
 
 1. Crie um projeto no Supabase.
 2. Acesse as informações de conexão do projeto.
-3. Copie o arquivo `js/supabase.example.js`.
-4. Crie uma cópia chamada `supabase.js`, dentro da mesma pasta `js`.
-5. Preencha a URL do projeto e a chave pública (publishable/anon key).
+3. Localize o arquivo `js/supabase.example.js` e faça uma cópia dele.
+4. Renomeie a cópia para `supabase.js`, mantendo os dois arquivos na pasta `js`. Não apague nem renomeie o arquivo original `supabase.example.js`.
+5. Abra o arquivo `js/supabase.js` e preencha a URL do projeto e a chave pública (publishable/anon key) fornecidas pelo Supabase.
+6. Utilize somente a chave pública do Supabase (publishable key ou anon key) na configuração do arquivo `supabase.js`. Nunca utilize a chave secreta `service_role`, pois ela concede permissões administrativas e não deve ser exposta no frontend.
 
 ### 5.3. Configurar o banco de dados
 
