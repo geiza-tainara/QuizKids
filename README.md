@@ -33,14 +33,13 @@ quizkids/
 │   └── schema.sql
 ├── js/
 │   ├── app.js
-│   ├── supabase.example.js
 │   └── supabase.js
 ├── .gitignore
 ├── index.html
 └── README.md
 ```
 
-O arquivo `supabase.js` contém a configuração local de conexão e não deve ser publicado no repositório. O arquivo `supabase.example.js` apresenta um modelo de configuração.
+O arquivo `js/supabase.js` contém a configuração pública de conexão com o projeto Supabase utilizado pela aplicação e está incluído no repositório. Assim, não é necessário criar um projeto Supabase nem informar credenciais para executar o QuizKids.
 
 ## 4. Requisitos
 
@@ -49,9 +48,8 @@ Para executar o projeto, são necessários:
 - Navegador atualizado.
 - Visual Studio Code ou outro editor de código.
 - Extensão Live Server ou servidor local equivalente.
-- Conta e projeto no Supabase.
 
-## 5. Instalação e configuração
+## 5. Instalação
 
 ### 5.1. Obter o código-fonte
 
@@ -67,29 +65,18 @@ Acesse a pasta do projeto:
 cd QuizKids
 ```
 
-### 5.2. Configurar o Supabase
+Não é necessário configurar o Supabase: a aplicação já usa a configuração incluída em `js/supabase.js`.
 
-1. Crie um projeto no Supabase.
-2. Acesse as informações de conexão do projeto.
-3. Copie o arquivo `js/supabase.example.js`.
-4. Crie uma cópia com o nome `supabase.js`, na mesma pasta.
-5. Preencha a URL do projeto e a chave pública (publishable/anon key).
+### 5.2. Configurar um banco próprio (opcional)
 
-### 5.3. Configurar o banco de dados
-
-1. Acesse o SQL Editor do Supabase.
-2. Abra o arquivo `database/schema.sql`.
-3. Copie e execute o código SQL no projeto Supabase.
-
-Esse procedimento cria a tabela necessária para armazenar as atividades do QuizKids e configura as políticas de acesso utilizadas pelo protótipo.
+Para usar uma instância própria do Supabase, execute `database/schema.sql` no SQL Editor dessa instância e atualize a URL e a chave pública em `js/supabase.js`.
 
 ## 6. Execução
 
 1. Abra a pasta do projeto no Visual Studio Code.
-2. Verifique se o arquivo `js/supabase.js` está configurado.
-3. Abra o arquivo `index.html`.
-4. Execute a aplicação utilizando a extensão Live Server.
-5. A aplicação será aberta no navegador.
+2. Abra o arquivo `index.html`.
+3. Execute a aplicação utilizando a extensão Live Server.
+4. A aplicação será aberta no navegador.
 
 É necessário estar conectado à internet para utilizar os serviços do Supabase.
 
@@ -110,9 +97,9 @@ A estrutura da tabela está documentada em `database/schema.sql`.
 
 ## 8. Observações de segurança
 
-A aplicação utiliza uma chave pública do Supabase para realizar a conexão pelo navegador. As políticas de segurança em nível de linha (RLS) permitem as operações utilizadas pelo protótipo.
+A aplicação utiliza uma chave pública (publishable) do Supabase para se conectar pelo navegador. Essa configuração está compartilhada no repositório para permitir a execução do projeto sem configuração adicional; a chave pública não deve ser tratada como segredo. As políticas de segurança em nível de linha (RLS) permitem as operações utilizadas pelo protótipo.
 
-A chave secreta `service_role` não deve ser utilizada no código do frontend nem publicada no GitHub.
+A chave secreta `service_role` não deve ser utilizada no código do frontend nem publicada no GitHub. Não substitua a chave pública incluída por essa chave secreta.
 
 As permissões públicas configuradas neste projeto destinam-se ao protótipo acadêmico e devem ser restringidas antes de uma utilização em produção.
 
